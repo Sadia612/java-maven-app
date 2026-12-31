@@ -1,51 +1,23 @@
-\def gv
+def gv
 
 pipeline {
     agent any
-
-    tools {
-        maven 'Maven'
-    }
-
+    tools { maven 'Maven' }
     stages {
         stage("init") {
-            steps {
-                script {
-                    gv = load "script.groovy"
-                }
-            }
+            steps { script { gv = load "script.groovy" } }
         }
-
         stage("run test") {
-            steps {
-                script {
-                    gv.runTest()
-                }
-            }
+            steps { script { gv.runTest() } }
         }
-
         stage("build jar") {
-            steps {
-                script {
-                    gv.buildJar()
-                }
-            }
+            steps { script { gv.buildJar() } }
         }
-
         stage("build image") {
-            steps {
-                script {
-                    gv.buildImage()
-                }
-            }
+            steps { script { gv.buildImage() } }
         }
-
         stage("deploy") {
-            steps {
-                script {
-                    gv.deployApp()
-                }
-            }
+            steps { script { gv.deployApp() } }
         }
     }
 }
